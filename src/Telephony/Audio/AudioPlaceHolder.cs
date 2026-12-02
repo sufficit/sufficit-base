@@ -24,7 +24,7 @@ namespace Sufficit.Telephony.Audio
         public Guid ContextId { get; set; }
 
         [DataMember(Name = "titulo", IsRequired = true, Order = 0)]
-        [Column("titulo"), StringLength(50), JsonPropertyName("title")]
+        [Column("titulo"), StringLength(AudioTitle.MaxLength), JsonPropertyName("title")]
         public string Title { get; set; } = default!;
 
         [DataMember(Name = "url", IsRequired = true, Order = 0)]
@@ -38,8 +38,7 @@ namespace Sufficit.Telephony.Audio
         public const int DescriptionMaxLength = 150;
 
         /// <summary>
-        /// Optional friendly text that helps a person recognize the recording. The title is the
-        /// file name on the PABX and cannot be reworded, so the meaning goes here.
+        /// Optional friendly text that helps a person recognize the recording, beyond its title.
         /// </summary>
         [DataMember(Name = "description", IsRequired = false, EmitDefaultValue = false, Order = 3)]
         [Column("description"), StringLength(DescriptionMaxLength), JsonPropertyName("description")]
