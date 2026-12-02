@@ -37,8 +37,10 @@ namespace Sufficit.Telephony.Runtime
             if (!string.IsNullOrEmpty(Audio.SoundsPrefix) && !Regex.IsMatch(Audio.SoundsPrefix,
                 "\\A/?[a-zA-Z0-9_-]+(?:/[a-zA-Z0-9_-]+)*/\\z"))
                 throw new ArgumentException("Invalid canonical native sounds prefix.");
-            if (Audio.Enabled && (Audio.ContextIds.Length == 0 || Audio.RequiredNodeIds.Length == 0 || string.IsNullOrEmpty(Audio.SoundsPrefix)))
-                throw new ArgumentException("Enabled audio requires explicit customers, nodes and sounds prefix.");
+            if (Audio.AllCustomers && Audio.ContextIds.Length != 0)
+                throw new ArgumentException("Choose either every customer or an explicit customer list.");
+            if (Audio.Enabled && ((!Audio.AllCustomers && Audio.ContextIds.Length == 0) || Audio.RequiredNodeIds.Length == 0 || string.IsNullOrEmpty(Audio.SoundsPrefix)))
+                throw new ArgumentException("Enabled audio requires customers (every customer or an explicit list), nodes and sounds prefix.");
             if (Announcements.Enabled && !Audio.Enabled)
                 throw new ArgumentException("Active announcements require audio playback.");
             if (Announcements.CustomerControlsOnly && Announcements.AvailableByDefault)
@@ -66,6 +68,15 @@ namespace Sufficit.Telephony.Runtime
         [JsonRequired] public string SoundsPrefix { get; set; } = string.Empty;
         [JsonRequired] public Guid[] ContextIds { get; set; } = Array.Empty<Guid>();
         [JsonRequired] public Guid[] AudioIds { get; set; } = Array.Empty<Guid>();
+        /// <summary>
+        ///     Every customer plays its audio natively, including customers created later; <see cref="ContextIds"/> must
+        ///     be empty. A fixed list left new customers on the retired legacy path, so their uploads stayed silent.
+        /// </summary>
+        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+        public bool AllCustomers { get; set; }
+
+        /// <summary>Whether a customer is inside the native audio scope.</summary>
+        public bool Covers(Guid contextId) => contextId != Guid.Empty && (AllCustomers || Array.IndexOf(ContextIds, contextId) >= 0);
     }
     public sealed class NativeAnnouncementSettings
     {
