@@ -50,6 +50,8 @@ namespace Sufficit.Finance
         /// </summary>
         public string? DocumentUrl { get; set; }
         public JsonElement? Attributes { get; set; }
+        /// <summary>What the paid money is for, agreed at issuance.</summary>
+        public BankSlipPurpose Purpose { get; set; } = BankSlipPurpose.Undefined;
         public long Version { get; set; }
     }
 }

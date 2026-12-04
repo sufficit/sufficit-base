@@ -17,5 +17,7 @@ namespace Sufficit.Finance
         public JsonElement? Attributes { get; set; }
         /// <summary>Optional services and competences charged; when present they must add up to <see cref="Value"/>.</summary>
         public List<BankSlipItem>? Items { get; set; }
+        /// <summary>What the paid money is for; see <see cref="BankSlipPurpose"/>.</summary>
+        public BankSlipPurpose Purpose { get; set; } = BankSlipPurpose.Undefined;
     }
 }

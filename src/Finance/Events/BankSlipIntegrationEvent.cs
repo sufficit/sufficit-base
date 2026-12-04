@@ -109,6 +109,11 @@ namespace Sufficit.Finance.Events
         [JsonPropertyName("provider_status")]
         public string? ProviderStatus { get; set; }
 
+        /// <summary>What the paid money is for, agreed at issuance (absent in events written before 04/12/2026).</summary>
+        [JsonPropertyName("purpose")]
+        [JsonConverter(typeof(JsonStringEnumConverter))]
+        public BankSlipPurpose Purpose { get; set; } = BankSlipPurpose.Undefined;
+
         [JsonPropertyName("financial_document")]
         public string FinancialDocument { get; set; } = string.Empty;
 
