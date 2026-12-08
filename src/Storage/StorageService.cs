@@ -28,5 +28,12 @@ namespace Sufficit.Storage
         /// </summary>
         [EnumMember(Value = "mega")]
         MEGA_S4,
+
+        /// <summary>
+        ///     The record remains but its content was not found in any storage service (lost upload).
+        ///     Reading fails with "content missing"; a new upload stores it in the active service.
+        /// </summary>
+        [EnumMember(Value = "missing")]
+        MISSING,
     }
 }
