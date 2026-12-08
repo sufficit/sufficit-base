@@ -24,8 +24,9 @@ namespace Sufficit.Telephony
         public string Password { get; }
 
         /// <summary>
-        /// The extension has a PJSIP endpoint, which is live as soon as it is
-        /// created; softphones register on it instead of chan_sip.
+        /// Provisioning profile selector: true delivers the PJSIP profile (registration by GUID over
+        /// TCP 26498), false the legacy chan_sip profile. The PJSIP endpoint itself exists for every
+        /// extension regardless of this value.
         /// </summary>
         public bool TechPjsip { get; }
 

@@ -96,9 +96,19 @@ namespace Sufficit.Telephony
         [JsonPropertyName("pending")]
         public bool Pending { get; set; }
 
+        /// <summary>
+        ///     Legacy flag. SIP and PJSIP are the same extension: the PJSIP endpoint exists for every
+        ///     extension regardless of this value. It only keeps the chan_sip account generated while
+        ///     chan_sip is loaded; new extensions always store it as true. Not a configuration choice.
+        /// </summary>
         [JsonPropertyName("tech_sip")]
         public bool TechSIP { get; set; }
 
+        /// <summary>
+        ///     Legacy flag, not a protocol switch: the PJSIP endpoint exists for every extension.
+        ///     Today it only selects the device provisioning profile (registration by GUID over
+        ///     TCP 26498 when true, the legacy chan_sip profile when false). New extensions store true.
+        /// </summary>
         [JsonPropertyName("tech_pjsip")]
         public bool TechPJSIP { get; set; }
 
