@@ -9,7 +9,7 @@ using Sufficit;
 
 namespace Sufficit.Telephony.InterConnection.PJSIP
 {
-    public class PJSIPEndPoint : ITimestamp
+    public partial class PJSIPEndPoint : ITimestamp
     {
         [JsonPropertyName("id")]
         public virtual string id { get; set; } = default!;
