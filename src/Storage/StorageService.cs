@@ -21,5 +21,12 @@ namespace Sufficit.Storage
         /// </summary>
         [EnumMember(Value = "http")]
         HTTP,
+
+        /// <summary>
+        ///     MEGA S4 object storage (S3 API). Appended last: the API sends this enum as a number,
+        ///     so clients built before it keep deserializing.
+        /// </summary>
+        [EnumMember(Value = "mega")]
+        MEGA_S4,
     }
 }
