@@ -36,7 +36,7 @@ namespace Sufficit.Finance
             || RequeuedProjectionCount > 0
             || QuarantinedEnvelopeCount > 0
             || RemainingAuditCandidateCount > 0
-            || ProviderMismatchCount > 0
+            || ProviderMismatchCount > ProviderUpdatedCount
             || ProviderFailureCount > 0
             || RemainingProviderCandidateCount > 0;
     }
