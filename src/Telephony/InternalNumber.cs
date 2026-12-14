@@ -13,6 +13,16 @@ namespace Sufficit.Telephony
     {
         public static bool IsValid(string? value) => value != null && Regex.IsMatch(value, @"\A[0-9]{3,5}\z");
 
+        /// <summary>
+        ///     Legacy FreePBX extension title: customer prefix plus number, 10 digits starting with "00" (e.g. 0003226001).
+        ///     Only these titles are globally unique; a short title (e.g. 6001) is unique inside its customer only.
+        /// </summary>
+        public static bool IsLegacyTitle(string? title) => title != null && Regex.IsMatch(title, @"\A00[0-9]{8}\z");
+
+        /// <summary>Customer number of an extension title: legacy titles drop the 6-digit prefix, short titles are the number itself.</summary>
+        public static string? FromTitle(string? title)
+            => IsLegacyTitle(title) ? title!.Substring(6) : IsValid(title) ? title : null;
+
         /// <summary>Trimmed number, null when blank; throws when it is not 3 to 5 digits.</summary>
         public static string? Normalize(string? value)
         {
