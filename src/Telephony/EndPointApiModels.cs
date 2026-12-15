@@ -5,9 +5,8 @@ namespace Sufficit.Telephony
 {
     public sealed class ProvisioningEndPointResponse
     {
-        public ProvisioningEndPointResponse(Guid id, string title, string? description, string password, bool techPjsip = false, string? loginAlias = null)
+        public ProvisioningEndPointResponse(Guid id, string title, string? description, string password, string? loginAlias = null)
         {
-            TechPjsip = techPjsip;
             LoginAlias = loginAlias;
             Id = id;
             Title = title;
@@ -22,13 +21,6 @@ namespace Sufficit.Telephony
         public string? Description { get; }
 
         public string Password { get; }
-
-        /// <summary>
-        /// Provisioning profile selector: true delivers the PJSIP profile (registration by GUID over
-        /// TCP 26498), false the legacy chan_sip profile. The PJSIP endpoint itself exists for every
-        /// extension regardless of this value.
-        /// </summary>
-        public bool TechPjsip { get; }
 
         /// <summary>
         /// Enabled short PJSIP login of the extension (<see cref="PJSIPLoginAlias"/>), or null. Used
