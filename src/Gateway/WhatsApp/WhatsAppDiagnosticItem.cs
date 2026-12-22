@@ -41,6 +41,10 @@ namespace Sufficit.Gateway.WhatsApp
         [JsonPropertyName("comments")]
         public List<WhatsAppDiagnosticComment> Comments { get; set; } = new();
 
+        /// <summary>Servidores SIP cadastrados na Meta (vazio quando o item não trata de SIP).</summary>
+        [JsonPropertyName("sip_servers")]
+        public List<WhatsAppDiagnosticSipServer> SipServers { get; set; } = new();
+
         /// <summary>Metadados brutos do provedor (ex: código de erro Quepasa, JSON de resposta Meta).</summary>
         [JsonPropertyName("raw_metadata")]
         public string? RawMetadata { get; set; }
