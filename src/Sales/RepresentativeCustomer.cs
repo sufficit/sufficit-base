@@ -22,6 +22,9 @@ namespace Sufficit.Sales
         /// <summary>Financial ledger balance (not the telephony calling balance).</summary>
         public decimal Balance { get; set; }
 
+        /// <summary>Months waiting for balance; null when nothing is pending.</summary>
+        public Sufficit.Finance.PendingBalance? Pending { get; set; }
+
         /// <summary>Sum of the values of the customer's services active now.</summary>
         public decimal Commitment { get; set; }
 
