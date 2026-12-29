@@ -129,7 +129,8 @@ namespace Sufficit.Telefonia
                     FreePBX = Apelido.Extensao.Substring(0, 6);
                 else if (!string.IsNullOrEmpty(Titulo) && Titulo.StartsWith("00") && Titulo.Length >= 6)
                     FreePBX = Titulo.Substring(0, 6);
-                else if (IDContexto != Guid.Empty)                
+                // Short titles (e.g. 6001) have no FreePBX prefix: FreePBX is retired and they are never mirrored there.
+                else if (IDContexto != Guid.Empty && !Sufficit.Telephony.InternalNumber.IsValid(Titulo))
                     throw new Exception("freepbx context not found");                
             }
             return FreePBX;
