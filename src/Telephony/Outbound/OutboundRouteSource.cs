@@ -29,8 +29,14 @@ namespace Sufficit.Telephony.Outbound
         /// </summary>
         public string? DialPattern { get; set; }
 
-        /// <summary>Reserved selector typed before the destination, or null for ordinary dialing.</summary>
+        /// <summary>Code chosen by the customer and typed before the number (see <see cref="OutboundDialCode"/>), or null for ordinary dialing.</summary>
         public string? DialPrefix { get; set; }
+
+        /// <summary>
+        ///     What happens when a call made with <see cref="DialPrefix"/> cannot use this route. False ends the call;
+        ///     true continues with the ordinary list, as if the number had been dialed without a code.
+        /// </summary>
+        public bool FollowListOnFailure { get; set; }
 
         /// <summary>Public DID from the customer's inventory, in international digits.</summary>
         public string? CallerIdNumber { get; set; }
@@ -48,8 +54,10 @@ namespace Sufficit.Telephony.Outbound
 
         public bool Enabled { get; set; } = true;
 
+        /// <summary>Null means already valid. Set it only for a route limited to a period.</summary>
         public DateTime? StartUtc { get; set; }
 
+        /// <summary>Null means unlimited.</summary>
         public DateTime? ExpirationUtc { get; set; }
 
         /// <summary>Null marks a legacy route that has not been migrated.</summary>
@@ -68,7 +76,7 @@ namespace Sufficit.Telephony.Outbound
         public bool IsEligibleAt(DateTime utcNow)
             => Enabled
                 && AdministrativeState == OutboundAdministrativeState.Enabled
-                && OutboundValidity.Contains(StartUtc, ExpirationUtc, utcNow);
+                && OutboundValidity.PeriodContains(StartUtc, ExpirationUtc, utcNow);
 
         /// <summary>
         ///     Include an inactive customer service when selecting this route in the preview.
