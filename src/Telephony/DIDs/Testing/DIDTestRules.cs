@@ -40,6 +40,8 @@ namespace Sufficit.Telephony.DIDs.Testing
         public const int MaxNumberLength = 15;
         public const int MaxTitleLength = 80;
 
+        public const int MaxDescriptionLength = 500;
+
         private static readonly Regex TrunkFormat = new Regex("^[A-Za-z0-9_-]{1,64}$", RegexOptions.Compiled);
         private static readonly Regex PrefixFormat = new Regex("^[0-9]{0,16}$", RegexOptions.Compiled);
         private static readonly Regex ListSeparators = new Regex("[\\r\\n,;\\t]+", RegexOptions.Compiled);
@@ -134,7 +136,10 @@ namespace Sufficit.Telephony.DIDs.Testing
             return digits != null && ownNumbers.Any(own => Normalize(own.Extension) == digits);
         }
 
-        /// <summary>The PBX list for these origins. Keeps only enabled origins whose number is a DID of the Sufficit context.</summary>
+        /// <summary>
+        /// The PBX list for these origins. Keeps enabled origins whose number is a DID of the Sufficit context, and enabled
+        /// ones without a trunk, which only recognize the number a carrier shows instead of ours.
+        /// </summary>
         public static DIDTestCallerIdList BuildCallerIdList(IEnumerable<DIDTestOrigin> origins, IEnumerable<DIDTestOwnNumber> ownNumbers)
         {
             var own = ownNumbers.ToList();
@@ -142,7 +147,8 @@ namespace Sufficit.Telephony.DIDs.Testing
             var suffixes = new SortedSet<string>(StringComparer.Ordinal);
             foreach (var origin in origins.Where(o => o.Enabled))
             {
-                if (IsOwnNumber(origin.Number, own)) suffixes.Add(CallerIdSuffix(Normalize(origin.Number)!));
+                var number = Normalize(origin.Number);
+                if (number != null && (origin.RecognizeOnly || IsOwnNumber(number, own))) suffixes.Add(CallerIdSuffix(number));
                 else dropped.Add(origin);
             }
             return new DIDTestCallerIdList { Value = string.Join("|", suffixes), Dropped = dropped };
@@ -170,16 +176,20 @@ namespace Sufficit.Telephony.DIDs.Testing
             origin.Title = origin.Title.Trim();
             if (origin.Title.Length > MaxTitleLength) return $"O título aceita no máximo {MaxTitleLength} caracteres.";
 
+            origin.Description = string.IsNullOrWhiteSpace(origin.Description) ? null : origin.Description!.Trim();
+            if (origin.Description == null) return "Informe a descrição: o que é o número, de onde vem e por que está cadastrado.";
+            if (origin.Description.Length > MaxDescriptionLength) return $"A descrição aceita no máximo {MaxDescriptionLength} caracteres.";
+
             var number = Normalize(origin.Number);
             if (number == null) return $"Informe o número completo, com pelo menos {MinNumberLength} dígitos.";
-            if (!IsOwnNumber(number, ownNumbers)) return "O número precisa ser um DID da Sufficit.";
+            origin.Trunk = string.IsNullOrWhiteSpace(origin.Trunk) ? null : origin.Trunk!.Trim();
+            // Without a trunk the number never places a call: it is one a carrier shows instead of ours.
+            if (origin.Trunk != null && !IsOwnNumber(number, ownNumbers)) return "O número precisa ser um DID da Sufficit.";
             origin.Number = number;
 
-            origin.Trunk = string.IsNullOrWhiteSpace(origin.Trunk) ? null : origin.Trunk!.Trim();
             origin.Prefix = string.IsNullOrWhiteSpace(origin.Prefix) ? null : origin.Prefix!.Trim();
             if (origin.Trunk != null && !TrunkFormat.IsMatch(origin.Trunk)) return "O tronco aceita apenas letras, números, hífen e sublinhado.";
             if (origin.Prefix != null && !PrefixFormat.IsMatch(origin.Prefix)) return "O prefixo aceita apenas dígitos, no máximo 16.";
-            if (origin.Enabled && origin.Trunk == null) return "Informe o tronco para ativar esta bina.";
             if (origin.Priority < 0 || origin.Priority > 9999) return "A prioridade deve estar entre 0 e 9999.";
             return null;
         }

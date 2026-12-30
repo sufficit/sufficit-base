@@ -24,7 +24,8 @@ namespace Sufficit.Telephony.DIDs.Testing
 
     /// <summary>
     /// Caller id that places test calls, table <c>telp_did_test_origins</c>. Its number also feeds the PBX list that stops
-    /// test calls, so it must be a DID of the Sufficit context: see <see cref="DIDTestRules"/>.
+    /// test calls, so it must be a DID of the Sufficit context: see <see cref="DIDTestRules"/>. The exception is a row
+    /// without a trunk: it never calls and only recognizes a number that a carrier shows instead of ours.
     /// </summary>
     public class DIDTestOrigin
     {
@@ -34,17 +35,25 @@ namespace Sufficit.Telephony.DIDs.Testing
         [JsonPropertyName("title")]
         public string Title { get; set; } = string.Empty;
 
+        /// <summary>What the number is, where it comes from and why it is registered, for whoever reads the list later.</summary>
+        [JsonPropertyName("description")]
+        public string? Description { get; set; }
+
         /// <summary>Caller id, full E.164 digits without +.</summary>
         [JsonPropertyName("number")]
         public string Number { get; set; } = string.Empty;
 
-        /// <summary>Asterisk SIP peer the call leaves through; null only while disabled.</summary>
+        /// <summary>Asterisk SIP peer the call leaves through; null when the number is only recognized on arrival.</summary>
         [JsonPropertyName("trunk")]
         public string? Trunk { get; set; }
 
         /// <summary>Digits the trunk requires before the dialed number.</summary>
         [JsonPropertyName("prefix")]
         public string? Prefix { get; set; }
+
+        /// <summary>Never places calls: any inbound call from this number is a test call.</summary>
+        [JsonIgnore]
+        public bool RecognizeOnly => string.IsNullOrWhiteSpace(Trunk);
 
         [JsonPropertyName("enabled")]
         public bool Enabled { get; set; }
