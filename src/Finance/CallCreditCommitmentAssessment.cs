@@ -10,6 +10,10 @@ namespace Sufficit.Finance
         public DateTime? CycleEndUtc { get; set; }
         public decimal RequiredAmount { get; set; }
         public decimal? EligibleAmount { get; set; }
+        /// <summary>Delivered 0800 credit for incoming special rates only. Null means the evidence is incomplete.</summary>
+        public decimal? IncomingEligibleAmount { get; set; }
+        /// <summary>Delivered metered top-ups for outbound special rates only. Never includes the 0800 amount.</summary>
+        public decimal? OutboundEligibleAmount { get; set; }
         public decimal? MissingAmount { get; set; }
         public CallCreditCommitmentStatus Status { get; set; }
     }
