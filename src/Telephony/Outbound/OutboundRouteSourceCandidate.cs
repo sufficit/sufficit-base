@@ -19,5 +19,14 @@ namespace Sufficit.Telephony.Outbound
         public string Status { get; set; } = string.Empty;
 
         public bool IsActive { get; set; }
+
+        /// <summary>
+        ///     Simultaneous calls really allowed: the smaller of the contracted channels and the customer's own limit.
+        ///     Null when it does not apply or is unknown.
+        /// </summary>
+        public int? ChannelLimit { get; set; }
+
+        /// <summary>End of the contracted service, when it has one.</summary>
+        public DateTime? ExpirationUtc { get; set; }
     }
 }

@@ -1,7 +1,14 @@
 using Sufficit.Gateway.PhoneVox;
 using Sufficit.Gateway.ReceitaNet;
+using Sufficit.Gateway.WhatsApp;
 using Sufficit.Telefonia;
+using Sufficit.Telephony.CallDispatch;
+using Sufficit.Telephony.CallForward;
+using Sufficit.Telephony.Filtering;
+using Sufficit.Telephony.Holidays;
+using Sufficit.Telephony.InterConnection;
 using Sufficit.Telephony.IVR;
+using Sufficit.Telephony.Outbound;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -120,6 +127,66 @@ namespace Sufficit.Telephony
         [JsonPropertyName("billingbalance")]
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull | JsonIgnoreCondition.WhenWritingDefault)]
         public Balance? BillingBalance { get; set; }
+
+        /// <summary>Queues of the current queue service. <see cref="Queues"/> lists the older ones.</summary>
+        [JsonPropertyName("nativequeues")]
+        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull | JsonIgnoreCondition.WhenWritingDefault)]
+        public IEnumerable<OrganizationQueue>? NativeQueues { get; set; }
+
+        /// <summary>Pickup groups.</summary>
+        [JsonPropertyName("callgroups")]
+        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull | JsonIgnoreCondition.WhenWritingDefault)]
+        public IEnumerable<CallGroup>? CallGroups { get; set; }
+
+        /// <summary>Forwarding rules.</summary>
+        [JsonPropertyName("callforwards")]
+        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull | JsonIgnoreCondition.WhenWritingDefault)]
+        public IEnumerable<CallForwardApplication>? CallForwards { get; set; }
+
+        /// <summary>Inbound call filters.</summary>
+        [JsonPropertyName("callfilters")]
+        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull | JsonIgnoreCondition.WhenWritingDefault)]
+        public IEnumerable<CallFilter>? CallFilters { get; set; }
+
+        /// <summary>Call dispatch configurations.</summary>
+        [JsonPropertyName("calldispatches")]
+        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull | JsonIgnoreCondition.WhenWritingDefault)]
+        public IEnumerable<CallDispatchConfiguration>? CallDispatches { get; set; }
+
+        /// <summary>Holiday calendars created by this customer. National and state calendars are shared and not listed.</summary>
+        [JsonPropertyName("holidays")]
+        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull | JsonIgnoreCondition.WhenWritingDefault)]
+        public IEnumerable<HolidayCatalog>? Holidays { get; set; }
+
+        /// <summary>Connections to the customer's own carrier or PBX, without credentials.</summary>
+        [JsonPropertyName("interconnections")]
+        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull | JsonIgnoreCondition.WhenWritingDefault)]
+        public IEnumerable<Interconnection>? Interconnections { get; set; }
+
+        /// <summary>WhatsApp numbers and where their calls go, without the provider token.</summary>
+        [JsonPropertyName("whatsapp")]
+        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull | JsonIgnoreCondition.WhenWritingDefault)]
+        public IEnumerable<WhatsAppGatewayRoute>? WhatsApp { get; set; }
+
+        /// <summary>What an outbound route may use: contracted services and WhatsApp numbers.</summary>
+        [JsonPropertyName("outboundoptions")]
+        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull | JsonIgnoreCondition.WhenWritingDefault)]
+        public IEnumerable<OutboundRouteSourceCandidate>? OutboundOptions { get; set; }
+
+        /// <summary>Numbers that an outbound route may present as caller ID.</summary>
+        [JsonPropertyName("outboundcallerids")]
+        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull | JsonIgnoreCondition.WhenWritingDefault)]
+        public IEnumerable<string>? OutboundCallerIds { get; set; }
+
+        /// <summary>Outbound routes in order of preference.</summary>
+        [JsonPropertyName("outboundroutes")]
+        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull | JsonIgnoreCondition.WhenWritingDefault)]
+        public IEnumerable<OutboundRouteSource>? OutboundRoutes { get; set; }
+
+        /// <summary>Sections that could not be read now. A missing section that is not listed here is empty.</summary>
+        [JsonPropertyName("unavailable")]
+        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull | JsonIgnoreCondition.WhenWritingDefault)]
+        public IEnumerable<string>? Unavailable { get; set; }
 
         [JsonPropertyName("oldones")]
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull | JsonIgnoreCondition.WhenWritingDefault)]
